@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Glass Battery — Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="settings-shell">
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <img class="brand-logo" src="../../assets/logo-emblem.png" alt="" draggable="false" />
+        <div>
+          <h1>Liquid Glass Battery</h1>
+          <p>Customize widget placement, size, colors &amp; optics</p>
+        </div>
+      </div>
+      <button id="btn-close" class="close-btn" title="Close settings" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="settings-body">
+      <!-- Position Picker -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Screen Position</h2>
+          <span id="position-label" class="pill">Top Left</span>
+        </div>
+        <div class="screen-preview">
+          <div class="pos-grid" role="radiogroup" aria-label="Widget Screen Position">
+            <button class="pos-btn" data-pos="top-left"><span>Top Left</span></button>
+            <button class="pos-btn" data-pos="top-center"><span>Top Center</span></button>
+            <button class="pos-btn" data-pos="top-right"><span>Top Right</span></button>
+            <button class="pos-btn" data-pos="bottom-left"><span>Bottom Left</span></button>
+            <button class="pos-btn" data-pos="bottom-center"><span>Bottom Center</span></button>
+            <button class="pos-btn" data-pos="bottom-right"><span>Bottom Right</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colors -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Colors</h2>
+          <button id="btn-match-colors" class="link-btn" type="button">Match Icon to Text</button>
+        </div>
+
+        <div class="color-group">
+          <div class="color-row">
+            <div class="color-label">
+              <strong>Percentage Text Color</strong>
+              <span id="text-color-hex" class="hex-tag">#ffffff</span>
+            </div>
+            <label class="color-picker-wrap">
+              <input id="input-text-color" type="color" value="#ffffff" />
+              <span id="text-color-preview" class="color-dot"></span>
+              <span>Pick</span>
+            </label>
+          </div>
+          <div id="text-swatches" class="swatch-row"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="color-group">
+          <div class="color-row">
+            <div class="color-label">
+              <strong>Battery Icon Color</strong>
+              <span id="icon-color-hex" class="hex-tag">#ffffff</span>
+            </div>
+            <label class="color-picker-wrap">
+              <input id="input-icon-color" type="color" value="#ffffff" />
+              <span id="icon-color-preview" class="color-dot"></span>
+              <span>Pick</span>
+            </label>
+          </div>
+          <div id="icon-swatches" class="swatch-row"></div>
+        </div>
+      </section>
+
+      <!-- Liquid Glass & Behavior -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Spotify, Size &amp; Glass</h2>
+        </div>
+
+        <label class="toggle-row">
+          <div class="control-info">
+            <strong>Spotify Play</strong>
+            <span id="spotify-status">Show rotating cover &amp; playback progress</span>
+          </div>
+          <input id="input-spotify" type="checkbox" class="toggle-input" />
+          <span class="toggle-track"></span>
+        </label>
+
+        <div class="control-row">
+          <div class="control-info">
+            <strong>Square Size</strong>
+            <span id="size-dims">420 px wide</span>
+          </div>
+          <div class="slider-wrap">
+            <input id="input-size" type="range" min="0.7" max="1.4" step="0.05" value="1" />
+            <span id="size-val" class="val-badge">100%</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <strong>Refraction Strength</strong>
+            <span>Liquid glass edge distortion</span>
+          </div>
+          <div class="slider-wrap">
+            <input id="input-refraction" type="range" min="0" max="48" step="1" value="28" />
+            <span id="refraction-val" class="val-badge">28</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <strong>Edge Margin</strong>
+            <span>Distance from screen corners</span>
+          </div>
+          <div class="slider-wrap">
+            <input id="input-margin" type="range" min="8" max="64" step="2" value="24" />
+            <span id="margin-val" class="val-badge">24px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <strong>Glass Backdrop</strong>
+            <span>Refract wallpaper or see-through</span>
+          </div>
+          <div class="segmented" role="group">
+            <button id="btn-glass-refraction" class="seg-btn" data-glass="refraction">Liquid Glass</button>
+            <button id="btn-glass-transparent" class="seg-btn" data-glass="transparent">Transparent</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <strong>Window Layer</strong>
+            <span>Stay on desktop or float on top</span>
+          </div>
+          <div class="segmented" role="group">
+            <button id="btn-layer-desktop" class="seg-btn" data-layer="desktop">On Desktop</button>
+            <button id="btn-layer-top" class="seg-btn" data-layer="top">Always on Top</button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <div class="control-info">
+            <strong>Launch on Windows Startup</strong>
+            <span>Automatically start when you sign in</span>
+          </div>
+          <input id="input-startup" type="checkbox" class="toggle-input" />
+          <span class="toggle-track"></span>
+        </label>
+      </section>
+    </main>
+
+    <footer class="settings-footer">
+      <button id="btn-reset" class="btn-secondary" type="button">Reset Defaults</button>
+      <button id="btn-done" class="btn-primary" type="button">Done</button>
+    </footer>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180" role="img" aria-label="Liquid Glass Battery Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09101f" />
+      <stop offset="50%" stop-color="#111a2e" />
+      <stop offset="100%" stop-color="#0a0f1d" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="84%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glassFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.14" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+    <filter id="softGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Dark Backdrop -->
+  <rect x="0" y="0" width="900" height="180" rx="28" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="900" height="180" rx="28" fill="url(#glowLeft)" />
+  <rect x="0" y="0" width="900" height="180" rx="28" fill="url(#glowRight)" />
+
+  <!-- Decorative ambient light spheres -->
+  <circle cx="135" cy="48" r="56" fill="#22d3ee" opacity="0.18" filter="url(#softGlow)" />
+  <circle cx="770" cy="132" r="64" fill="#ec4899" opacity="0.16" filter="url(#softGlow)" />
+
+  <!-- Inner Liquid Glass Panel -->
+  <rect x="20" y="18" width="860" height="144" rx="26" fill="url(#glassFill)" stroke="url(#rimStroke)" stroke-width="1.4" />
+
+  <!-- Battery Emblem Icon on Left -->
+  <g transform="translate(54, 48)">
+    <rect x="0" y="0" width="84" height="84" rx="22" fill="#212121" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+    <rect x="24" y="17" width="32" height="50" rx="8" fill="#ffffff" />
+    <rect x="33" y="12" width="14" height="6" rx="3" fill="#ffffff" />
+    <path d="M44 26 L31 44 H39 L35 58 L49 39 H41 Z" fill="#fbbf24" stroke="#111827" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="164" y="83" fill="url(#accentGrad)" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6">
+    Liquid Glass Battery
+  </text>
+  <text x="166" y="113" fill="#cbd5e1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" font-weight="500" opacity="0.92">
+    Real-time Windows desktop widget for laptop, Bluetooth batteries &amp; Spotify playback
+  </text>
+  <text x="166" y="137" fill="#7dd3fc" font-family="Consolas, monospace" font-size="12.5" font-weight="600" opacity="0.88">
+    OPTICAL SDF REFRACTION  •  SETUPAPI + SMTC  •  DYNAMIC GLASS HEIGHT
+  </text>
+</svg>

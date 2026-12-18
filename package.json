@@ -1,0 +1,61 @@
+{
+  "name": "liquid-glass-battery",
+  "productName": "Liquid Glass Battery",
+  "version": "1.0.0",
+  "description": "Real-time Liquid Glass desktop battery widget for laptop and connected Bluetooth devices",
+  "main": "src/main/main.js",
+  "author": "Ahmad",
+  "license": "MIT",
+  "scripts": {
+    "build:agent": "powershell -ExecutionPolicy Bypass -File scripts/build-agent.ps1",
+    "start": "npm run build:agent && electron .",
+    "build": "npm run build:agent && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.liquidglass.battery",
+    "productName": "Liquid Glass Battery",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "native/bin/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/bin",
+        "to": "native"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Liquid Glass Battery",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    }
+  }
+}
